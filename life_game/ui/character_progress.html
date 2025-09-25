@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="uk">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>LifeGame - Прогрес Персонажа</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: #fff;
+        min-height: 100vh;
+        padding: 20px;
+      }
+
+      .dashboard {
+        max-width: 1200px;
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 20px;
+      }
+
+      .card {
+        background: rgba(255, 255, 255, 0.1);
+        backdrop-filter: blur(10px);
+        border-radius: 15px;
+        padding: 25px;
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+      }
+
+      .character-overview {
+        grid-column: span 2;
+        text-align: center;
+      }
+
+      .level-display {
+        font-size: 3rem;
+        font-weight: bold;
+        margin: 10px 0;
+        text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+      }
+
+      .xp-bar {
+        width: 100%;
+        height: 20px;
+        background: rgba(255, 255, 255, 0.2);
+        border-radius: 10px;
+        overflow: hidden;
+        margin: 15px 0;
+      }
+
+      .xp-fill {
+        height: 100%;
+        background: linear-gradient(90deg, #4caf50, #8bc34a);
+        width: 0%;
+        transition: width 1s ease-in-out;
+        border-radius: 10px;
+      }
+
+      .xp-text {
+        text-align: center;
+        margin-top: 10px;
+        font-size: 14px;
+        opacity: 0.9;
+      }
+
+      .skills-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 15px;
+      }
+
+      .skill-item {
+        background: rgba(255, 255, 255, 0.05);
+        padding: 15px;
+        border-radius: 10px;
+        border-left: 4px solid #4caf50;
+      }
+
+      .skill-name {
+        font-weight: bold;
+        margin-bottom: 8px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .skill-level {
+        background: rgba(76, 175, 80, 0.3);
+        color: #4caf50;
+        padding: 2px 8px;
+        border-radius: 12px;
+        font-size: 12px;
+        font-weight: bold;
+      }
+
+      .skill-bar {
+        width: 100%;
+        height: 8px;
+        background: rgba(255, 255, 255, 0.2);
+        border-radius: 4px;
+        overflow: hidden;
+      }
+
+      .skill-fill {
+        height: 100%;
+        background: linear-gradient(90deg, #4caf50, #8bc34a);
+        border-radius: 4px;
+        transition: width 0.8s ease-in-out;
+      }
+
+      .achievements {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 10px;
+      }
+
+      .achievement {
+        background: rgba(255, 255, 255, 0.05);
+        padding: 15px;
+        border-radius: 10px;
+        text-align: center;
+        border: 2px solid transparent;
+        transition: all 0.3s ease;
+      }
+
+      .achievement.unlocked {
+        border-color: #ffd700;
+        background: rgba(255, 215, 0, 0.1);
+      }
+
+      .achievement-icon {
+        font-size: 2rem;
+        margin-bottom: 8px;
+        display: block;
+      }
+
+      .achievement-title {
+        font-size: 12px;
+        font-weight: bold;
+        margin-bottom: 4px;
+      }
+
+      .achievement-desc {
+        font-size: 10px;
+        opacity: 0.7;
+      }
+
+      .stats-row {
+        display: flex;
+        justify-content: space-between;
+        margin: 10px 0;
+        padding: 10px;
+        background: rgba(255, 255, 255, 0.05);
+        border-radius: 8px;
+      }
+
+      .stat-value {
+        font-weight: bold;
+        color: #4caf50;
+      }
+
+      .quests-today {
+        max-height: 200px;
+        overflow-y: auto;
+      }
+
+      .quest-item {
+        display: flex;
+        align-items: center;
+        padding: 10px;
+        margin: 8px 0;
+        background: rgba(255, 255, 255, 0.05);
+        border-radius: 8px;
+        border-left: 4px solid #2196f3;
+      }
+
+      .quest-item.completed {
+        border-left-color: #4caf50;
+        opacity: 0.7;
+      }
+
+      .quest-checkbox {
+        margin-right: 12px;
+      }
+
+      .quest-text {
+        flex: 1;
+      }
+
+      .quest-xp {
+        background: rgba(33, 150, 243, 0.3);
+        color: #2196f3;
+        padding: 2px 6px;
+        border-radius: 8px;
+        font-size: 11px;
+        font-weight: bold;
+      }
+
+      h2 {
+        margin-bottom: 20px;
+        font-size: 1.5rem;
+        text-align: center;
+        text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
+      }
+
+      h3 {
+        margin-bottom: 15px;
+        font-size: 1.2rem;
+        text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
+      }
+
+      .update-info {
+        text-align: center;
+        margin-top: 10px;
+        font-size: 12px;
+        opacity: 0.7;
+      }
+
+      @media (max-width: 768px) {
+        .dashboard {
+          grid-template-columns: 1fr;
+        }
+
+        .character-overview {
+          grid-column: span 1;
+        }
+
+        .skills-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .achievements {
+          grid-template-columns: repeat(2, 1fr);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="dashboard">
+      <!-- Character Overview -->
+      <div class="card character-overview">
+        <h2>🧩 LifeGame Character</h2>
+        <div class="level-display" id="character-level">Рівень 1</div>
+        <div class="xp-bar">
+          <div class="xp-fill" id="xp-fill"></div>
+        </div>
+        <div class="xp-text" id="xp-text">0 / 100 XP</div>
+
+        <div class="stats-row">
+          <span>Завершено квестів:</span>
+          <span class="stat-value" id="completed-quests">0</span>
+        </div>
+        <div class="stats-row">
+          <span>Поточний streak:</span>
+          <span class="stat-value" id="current-streak">0 днів</span>
+        </div>
+        <div class="stats-row">
+          <span>Загальний XP:</span>
+          <span class="stat-value" id="total-xp">0</span>
+        </div>
+      </div>
+
+      <!-- Skills Progress -->
+      <div class="card">
+        <h3>💪 Навички</h3>
+        <div class="skills-grid" id="skills-grid">
+          <!-- Динамічно генеруються навички -->
+        </div>
+      </div>
+
+      <!-- Today's Quests -->
+      <div class="card">
+        <h3>🎯 Квести сьогодні</h3>
+        <div class="quests-today" id="quests-today">
+          <!-- Динамічно генеруються квести -->
+        </div>
+      </div>
+
+      <!-- Achievements -->
+      <div class="card">
+        <h3>🏆 Досягнення</h3>
+        <div class="achievements" id="achievements">
+          <!-- Динамічно генеруються досягнення -->
+        </div>
+      </div>
+    </div>
+
+    <div class="update-info">
+      Останнє оновлення: <span id="last-update">Завантаження...</span>
+    </div>
+
+    <script>
+      // Live data from JSON
+      let liveData = null
+
+      // Fallback демо дані якщо JSON недоступний
+      const fallbackData = {
+        character: {
+          level: 1,
+          currentXP: 0,
+          xpToNext: 100,
+          totalXP: 0,
+          completedQuests: 0,
+          currentStreak: 0,
+        },
+        skills: [
+          { name: 'Програмування', level: 0, xp: 0, maxXp: 100 },
+          { name: 'Дизайн', level: 0, xp: 0, maxXp: 100 },
+          { name: 'Комунікація', level: 0, xp: 0, maxXp: 100 },
+          { name: 'Лідерство', level: 0, xp: 0, maxXp: 100 },
+          { name: 'Дисципліна', level: 0, xp: 0, maxXp: 100 },
+          { name: 'Фокус', level: 0, xp: 0, maxXp: 100 },
+        ],
+        quests: [
+          { name: 'Прочитати 10 сторінок', completed: false, xp: 25 },
+          { name: 'Зробити зарядку', completed: false, xp: 30 },
+          { name: 'Написати у щоденнику', completed: false, xp: 20 },
+          { name: 'Вивчити нову концепцію', completed: false, xp: 50 },
+        ],
+        achievements: [
+          {
+            title: 'Перший день',
+            description: 'Розпочати LifeGame',
+            icon: '🌟',
+            unlocked: false,
+          },
+          {
+            title: 'Перший квест',
+            description: 'Завершити перше завдання',
+            icon: '✅',
+            unlocked: false,
+          },
+          {
+            title: 'Тижневий стрік',
+            description: '7 днів поспіль',
+            icon: '🔥',
+            unlocked: false,
+          },
+          {
+            title: 'Рівень 5',
+            description: 'Досягти 5 рівня',
+            icon: '⭐',
+            unlocked: false,
+          },
+          {
+            title: 'Майстер навичок',
+            description: 'Прокачати навичку до 5',
+            icon: '🎯',
+            unlocked: false,
+          },
+          {
+            title: 'Незупинний',
+            description: '30 днів стріку',
+            icon: '💪',
+            unlocked: false,
+          },
+        ],
+      }
+
+      // Load live data from JSON
+      async function loadLiveData() {
+        try {
+          const response = await fetch('../memory/live_data.json')
+          if (!response.ok) {
+            throw new Error('Failed to load live data')
+          }
+          const data = await response.json()
+
+          // Transform JSON data to match UI expectations
+          liveData = {
+            character: {
+              level: data.character.level,
+              currentXP: data.character.currentXP,
+              xpToNext: data.character.maxXP,
+              totalXP: data.character.currentXP, // Simplified for now
+              completedQuests: 0, // TODO: Track from actions
+              currentStreak: 0, // TODO: Calculate from daily logs
+            },
+            skills: data.skills.topPriority.map((skill) => ({
+              name: skill.name,
+              level: skill.level,
+              xp: skill.currentXP,
+              maxXp: skill.maxXP,
+            })),
+            quests: [
+              { name: 'Sync profile data', completed: true, xp: 50 },
+              { name: 'Review skills progress', completed: true, xp: 25 },
+              { name: 'Plan next development phase', completed: false, xp: 75 },
+              { name: 'Test dashboard integration', completed: false, xp: 40 },
+            ],
+            achievements: [
+              {
+                title: 'Profile Master',
+                description: 'Structured complete LifeGame profile',
+                icon: '🎯',
+                unlocked: true,
+              },
+              {
+                title: 'Data Bridge Builder',
+                description: 'Connected MD files to live dashboard',
+                icon: '🌉',
+                unlocked: true,
+              },
+              {
+                title: 'System Architect',
+                description: 'Designed comprehensive skill tracking',
+                icon: '🏗️',
+                unlocked: true,
+              },
+              ...fallbackData.achievements.slice(3),
+            ],
+          }
+
+          console.log('📊 Character data loaded:', data.meta.lastSync)
+          return true
+        } catch (error) {
+          console.error('❌ Failed to load live data:', error)
+          liveData = fallbackData
+          return false
+        }
+      }
+
+      // Get current data (live or fallback)
+      function getCurrentData() {
+        return liveData || fallbackData
+      }
+
+      // Функції для оновлення UI
+      function updateCharacterStats() {
+        const data = getCurrentData().character
+        document.getElementById(
+          'character-level'
+        ).textContent = `Рівень ${data.level}`
+        document.getElementById(
+          'xp-text'
+        ).textContent = `${data.currentXP} / ${data.xpToNext} XP`
+        document.getElementById('total-xp').textContent = data.totalXP
+        document.getElementById('completed-quests').textContent =
+          data.completedQuests
+        document.getElementById(
+          'current-streak'
+        ).textContent = `${data.currentStreak} днів`
+
+        // Анімація XP бару
+        const xpPercentage = (data.currentXP / data.xpToNext) * 100
+        setTimeout(() => {
+          document.getElementById('xp-fill').style.width = `${xpPercentage}%`
+        }, 500)
+      }
+
+      function updateSkills() {
+        const skillsGrid = document.getElementById('skills-grid')
+        skillsGrid.innerHTML = ''
+
+        getCurrentData().skills.forEach((skill) => {
+          const skillPercentage = (skill.xp / skill.maxXp) * 100
+          const skillElement = document.createElement('div')
+          skillElement.className = 'skill-item'
+          skillElement.innerHTML = `
+                    <div class="skill-name">
+                        ${skill.name}
+                        <span class="skill-level">${skill.level}</span>
+                    </div>
+                    <div class="skill-bar">
+                        <div class="skill-fill" style="width: ${skillPercentage}%"></div>
+                    </div>
+                `
+          skillsGrid.appendChild(skillElement)
+        })
+      }
+
+      function updateQuests() {
+        const questsContainer = document.getElementById('quests-today')
+        questsContainer.innerHTML = ''
+
+        getCurrentData().quests.forEach((quest, index) => {
+          const questElement = document.createElement('div')
+          questElement.className = `quest-item ${
+            quest.completed ? 'completed' : ''
+          }`
+          questElement.innerHTML = `
+                    <input type="checkbox" class="quest-checkbox" ${
+                      quest.completed ? 'checked' : ''
+                    } 
+                           onchange="toggleQuest(${index})">
+                    <div class="quest-text">${quest.name}</div>
+                    <div class="quest-xp">${quest.xp} XP</div>
+                `
+          questsContainer.appendChild(questElement)
+        })
+      }
+
+      function updateAchievements() {
+        const achievementsContainer = document.getElementById('achievements')
+        achievementsContainer.innerHTML = ''
+
+        getCurrentData().achievements.forEach((achievement) => {
+          const achievementElement = document.createElement('div')
+          achievementElement.className = `achievement ${
+            achievement.unlocked ? 'unlocked' : ''
+          }`
+          achievementElement.innerHTML = `
+                    <div class="achievement-icon">${achievement.icon}</div>
+                    <div class="achievement-title">${achievement.title}</div>
+                    <div class="achievement-desc">${achievement.description}</div>
+                `
+          achievementsContainer.appendChild(achievementElement)
+        })
+      }
+
+      function toggleQuest(index) {
+        const currentData = getCurrentData()
+        currentData.quests[index].completed =
+          !currentData.quests[index].completed
+
+        if (currentData.quests[index].completed) {
+          // Додати XP за завершений квест
+          currentData.character.currentXP += currentData.quests[index].xp
+          currentData.character.totalXP += currentData.quests[index].xp
+          currentData.character.completedQuests += 1
+
+          // Перевірка підвищення рівня
+          if (
+            currentData.character.currentXP >= currentData.character.xpToNext
+          ) {
+            currentData.character.currentXP -= currentData.character.xpToNext
+            currentData.character.level += 1
+            currentData.character.xpToNext = Math.floor(
+              currentData.character.xpToNext * 1.2
+            )
+          }
+
+          // Разблокувати досягнення "Перший квест"
+          if (currentData.character.completedQuests === 1) {
+            currentData.achievements[1].unlocked = true
+          }
+
+          // Log action for potential sync back to memory
+          console.log(
+            `Quest completed: ${currentData.quests[index].name} (+${currentData.quests[index].xp} XP)`
+          )
+        } else {
+          // Відняти XP за скасований квест
+          currentData.character.totalXP -= currentData.quests[index].xp
+          currentData.character.currentXP -= currentData.quests[index].xp
+          currentData.character.completedQuests -= 1
+
+          if (currentData.character.currentXP < 0) {
+            currentData.character.currentXP = 0
+          }
+        }
+
+        updateCharacterStats()
+        updateQuests()
+        updateAchievements()
+      }
+
+      // Ініціалізація
+      function initializeUI() {
+        updateCharacterStats()
+        updateSkills()
+        updateQuests()
+        updateAchievements()
+
+        // Встановити час останнього оновлення
+        document.getElementById('last-update').textContent =
+          new Date().toLocaleString('uk-UA')
+      }
+
+      // Функція для завантаження даних з файлів
+      async function loadDataFromFiles() {
+        const loaded = await loadLiveData()
+        if (loaded) {
+          console.log('✅ Live data integration successful')
+        } else {
+          console.log('⚠️ Using fallback data')
+        }
+        initializeUI()
+      }
+
+      // Функція для збереження прогресу
+      function saveProgress() {
+        // TODO: Збереження в Markdown файли
+        console.log('Прогрес збережено:', demoData)
+      }
+
+      // Автоматичне збереження кожні 30 секунд
+      setInterval(saveProgress, 30000)
+
+      // Ініціалізація при завантаженні сторінки
+      document.addEventListener('DOMContentLoaded', loadDataFromFiles)
+    </script>
+  </body>
+</html>

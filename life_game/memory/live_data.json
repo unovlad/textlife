@@ -1,0 +1,382 @@
+{
+  "meta": {
+    "lastSync": "2025-09-25T15:13:20.344Z",
+    "version": "1.0",
+    "source": "MD files auto-sync"
+  },
+  "character": {
+    "level": 1,
+    "currentXP": 0,
+    "maxXP": 100,
+    "speedrunGoal": 3000,
+    "lastUpdate": "2025-09-25T15:13:20.338Z",
+    "xpProgress": 0
+  },
+  "speedrun": {
+    "targetGoal": 3000,
+    "currentRevenue": 0,
+    "progress": 0,
+    "daysRemaining": 97
+  },
+  "skills": {
+    "all": [
+      {
+        "name": "Програмування (з AI)",
+        "level": 1,
+        "currentXP": 70,
+        "maxXP": 100,
+        "priority": "4",
+        "progress": 70
+      },
+      {
+        "name": "JavaScript/TypeScript",
+        "level": 1,
+        "currentXP": 60,
+        "maxXP": 100,
+        "priority": "3",
+        "progress": 60
+      },
+      {
+        "name": "Веб-розробка (Frontend)",
+        "level": 1,
+        "currentXP": 50,
+        "maxXP": 100,
+        "priority": "3",
+        "progress": 50
+      },
+      {
+        "name": "Backend розробка",
+        "level": 1,
+        "currentXP": 40,
+        "maxXP": 100,
+        "priority": "3",
+        "progress": 40
+      },
+      {
+        "name": "Бази даних (SQL/NoSQL)",
+        "level": 0,
+        "currentXP": 20,
+        "maxXP": 50,
+        "priority": "2",
+        "progress": 40
+      },
+      {
+        "name": "DevOps та деплоймент",
+        "level": 0,
+        "currentXP": 10,
+        "maxXP": 50,
+        "priority": "2",
+        "progress": 20
+      },
+      {
+        "name": "AI/Prompt Engineering",
+        "level": 2,
+        "currentXP": 120,
+        "maxXP": 200,
+        "priority": "4",
+        "progress": 60
+      },
+      {
+        "name": "Швидке прототипування",
+        "level": 2,
+        "currentXP": 140,
+        "maxXP": 200,
+        "priority": "4",
+        "progress": 70
+      },
+      {
+        "name": "Підприємництво/Стартапи",
+        "level": 1,
+        "currentXP": 80,
+        "maxXP": 100,
+        "priority": "4",
+        "progress": 80
+      },
+      {
+        "name": "Продуктовий менеджмент",
+        "level": 0,
+        "currentXP": 30,
+        "maxXP": 50,
+        "priority": "3",
+        "progress": 60
+      },
+      {
+        "name": "Маркетинг та продажі",
+        "level": 1,
+        "currentXP": 70,
+        "maxXP": 100,
+        "priority": "3",
+        "progress": 70
+      },
+      {
+        "name": "Customer Research",
+        "level": 0,
+        "currentXP": 15,
+        "maxXP": 50,
+        "priority": "3",
+        "progress": 30
+      },
+      {
+        "name": "Монетизація продуктів",
+        "level": 2,
+        "currentXP": 180,
+        "maxXP": 200,
+        "priority": "4",
+        "progress": 90
+      },
+      {
+        "name": "Бізнес-планування",
+        "level": 0,
+        "currentXP": 25,
+        "maxXP": 50,
+        "priority": "3",
+        "progress": 50
+      },
+      {
+        "name": "Фриланс розробка",
+        "level": 1,
+        "currentXP": 70,
+        "maxXP": 100,
+        "priority": "4",
+        "progress": 70
+      },
+      {
+        "name": "Комунікація",
+        "level": 2,
+        "currentXP": 180,
+        "maxXP": 200,
+        "priority": "5",
+        "progress": 90
+      },
+      {
+        "name": "Лідерство",
+        "level": 1,
+        "currentXP": 80,
+        "maxXP": 100,
+        "priority": "4",
+        "progress": 80
+      },
+      {
+        "name": "Публічні виступи",
+        "level": 1,
+        "currentXP": 50,
+        "maxXP": 100,
+        "priority": "3",
+        "progress": 50
+      },
+      {
+        "name": "Нетворкінг",
+        "level": 1,
+        "currentXP": 40,
+        "maxXP": 100,
+        "priority": "3",
+        "progress": 40
+      },
+      {
+        "name": "Тайм-менеджмент",
+        "level": 3,
+        "currentXP": 100,
+        "maxXP": 400,
+        "priority": "5",
+        "progress": 25
+      },
+      {
+        "name": "Дисципліна",
+        "level": 2,
+        "currentXP": 140,
+        "maxXP": 200,
+        "priority": "5",
+        "progress": 70
+      },
+      {
+        "name": "Фокус та концентрація",
+        "level": 2,
+        "currentXP": 120,
+        "maxXP": 200,
+        "priority": "5",
+        "progress": 60
+      },
+      {
+        "name": "Емоційний інтелект",
+        "level": 2,
+        "currentXP": 100,
+        "maxXP": 200,
+        "priority": "4",
+        "progress": 50
+      },
+      {
+        "name": "TikTok/IG Контент",
+        "level": 3,
+        "currentXP": 250,
+        "maxXP": 400,
+        "priority": "4",
+        "progress": 63
+      },
+      {
+        "name": "AI Контент-креація",
+        "level": 3,
+        "currentXP": 200,
+        "maxXP": 400,
+        "priority": "4",
+        "progress": 50
+      },
+      {
+        "name": "Прямі трансляції",
+        "level": 3,
+        "currentXP": 180,
+        "maxXP": 400,
+        "priority": "4",
+        "progress": 45
+      },
+      {
+        "name": "Креативне мислення",
+        "level": 3,
+        "currentXP": 220,
+        "maxXP": 400,
+        "priority": "5",
+        "progress": 55
+      },
+      {
+        "name": "Community Building",
+        "level": 2,
+        "currentXP": 160,
+        "maxXP": 200,
+        "priority": "4",
+        "progress": 80
+      },
+      {
+        "name": "Мова",
+        "level": 0,
+        "currentXP": 0,
+        "maxXP": 100,
+        "priority": "Цільовий рівень",
+        "progress": 0
+      },
+      {
+        "name": "Українська",
+        "level": 10,
+        "currentXP": 0,
+        "maxXP": 100,
+        "priority": "10",
+        "progress": 0
+      },
+      {
+        "name": "Англійська",
+        "level": 4,
+        "currentXP": 600,
+        "maxXP": 800,
+        "priority": "6",
+        "progress": 75
+      },
+      {
+        "name": "Російська",
+        "level": 8,
+        "currentXP": 0,
+        "maxXP": 100,
+        "priority": "8",
+        "progress": 0
+      }
+    ],
+    "topPriority": [],
+    "readyToLevel": [
+      {
+        "name": "Монетизація продуктів",
+        "level": 2,
+        "currentXP": 180,
+        "maxXP": 200,
+        "priority": "4",
+        "progress": 90
+      },
+      {
+        "name": "Комунікація",
+        "level": 2,
+        "currentXP": 180,
+        "maxXP": 200,
+        "priority": "5",
+        "progress": 90
+      },
+      {
+        "name": "Підприємництво/Стартапи",
+        "level": 1,
+        "currentXP": 80,
+        "maxXP": 100,
+        "priority": "4",
+        "progress": 80
+      },
+      {
+        "name": "Лідерство",
+        "level": 1,
+        "currentXP": 80,
+        "maxXP": 100,
+        "priority": "4",
+        "progress": 80
+      },
+      {
+        "name": "Community Building",
+        "level": 2,
+        "currentXP": 160,
+        "maxXP": 200,
+        "priority": "4",
+        "progress": 80
+      }
+    ],
+    "totalCount": 32,
+    "averageLevel": 2
+  },
+  "resources": {
+    "energy": {
+      "physical": 7,
+      "cognitive": 7,
+      "emotional": 7
+    },
+    "budget": {
+      "monthly": "$300-500",
+      "available": "$100-200"
+    },
+    "timeToday": {
+      "totalAvailable": 12,
+      "productiveRemaining": 8,
+      "energyPeak": "08:00-12:00"
+    }
+  },
+  "dashboard": {
+    "questCompletion": "0/0",
+    "xpToday": 0,
+    "energy": 8,
+    "mood": 9
+  },
+  "exploits": [
+    {
+      "name": "TikTok → AI Consulting Pipeline",
+      "timeRemaining": "36h",
+      "confidence": 85,
+      "status": "testing"
+    },
+    {
+      "name": "Ukrainian Pricing Arbitrage",
+      "timeRemaining": "12h",
+      "confidence": 70,
+      "status": "active"
+    },
+    {
+      "name": "AI Automation Consulting",
+      "timeRemaining": "planning",
+      "confidence": 90,
+      "status": "planning"
+    }
+  ],
+  "recentActions": [
+    {
+      "time": "14:30",
+      "action": "Profile analysis completed",
+      "reward": "+50 XP",
+      "type": "analysis"
+    },
+    {
+      "time": "12:15",
+      "action": "Gaps identified and documented",
+      "reward": "+25 XP",
+      "type": "planning"
+    }
+  ]
+}
